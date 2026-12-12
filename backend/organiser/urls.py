@@ -1,10 +1,22 @@
 from django.urls import path
-from .views import OrganiserApplicationCreateAPIView
-
+from .views import (
+    OrganiserApplicationCreateAPIView,
+    OrganiserEventListCreateAPIView,
+    OrganiserEventDetailAPIView,
+    OrganiserOrderListAPIView,
+    OrganiserDashboardAPIView
+)
 urlpatterns = [
+    # Organiser application
+    path("apply/", OrganiserApplicationCreateAPIView.as_view(), name="organiser-apply"),
+
+    # Organiser event management
+    path("events/", OrganiserEventListCreateAPIView.as_view(), name="organiser-event-list-create"),
+    path("events/<int:pk>/", OrganiserEventDetailAPIView.as_view(), name="organiser-event-detail"),
+    path("orders/", OrganiserOrderListAPIView.as_view(), name="organiser-orders"),
     path(
-        "apply/",
-        OrganiserApplicationCreateAPIView.as_view(),
-        name="organiser-apply",
-    ),
+    "dashboard/",
+    OrganiserDashboardAPIView.as_view(),
+    name="organiser-dashboard",
+),
 ]

@@ -1,0 +1,126 @@
+.organiser-back-link {
+    color: #6654ce;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.organiser-event-form {
+    display: grid;
+    gap: 18px;
+}
+
+.organiser-form-section {
+    display: grid;
+    gap: 17px;
+    padding: 25px;
+    border: 1px solid #ececf2;
+    border-radius: 16px;
+    background: white;
+}
+
+.organiser-form-section h2 {
+    margin: 0;
+    color: #292b43;
+    font-family: "Manrope", sans-serif;
+    font-size: 17px;
+}
+
+.organiser-form-section>p {
+    margin: -11px 0 3px;
+    color: #89899b;
+    font-size: 11px;
+}
+
+.organiser-form-section>label:not(.organiser-checkbox-field),
+.organiser-form-grid>label {
+    display: grid;
+    gap: 8px;
+    color: #55566d;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.organiser-form-section input:not([type="checkbox"]),
+.organiser-form-section textarea,
+.organiser-form-section select {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid #e4e4ed;
+    border-radius: 9px;
+    outline: none;
+    color: #292b43;
+    background: white;
+    font: inherit;
+    font-weight: 400;
+}
+
+.organiser-form-section textarea {
+    resize: vertical;
+}
+
+.organiser-form-section input:focus,
+.organiser-form-section textarea:focus,
+.organiser-form-section select:focus {
+    border-color: #7664df;
+    box-shadow: 0 0 0 3px rgba(103, 85, 217, .1);
+}
+
+.organiser-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.organiser-checkbox-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #55566d;
+    font-size: 12px;
+}
+
+.organiser-checkbox-field input {
+    width: 16px;
+    height: 16px;
+    accent-color: #6654ce;
+}
+
+.organiser-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 17px;
+    padding: 10px 0;
+}
+
+.organiser-form-actions a {
+    color: #77778c;
+    font-size: 12px;
+}
+
+.organiser-form-actions button {
+    min-height: 44px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 10px;
+    color: white;
+    background: #6654ce;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.organiser-form-actions button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+@media (max-width: 600px) {
+    .organiser-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .organiser-form-section {
+        padding: 19px;
+    }
+}

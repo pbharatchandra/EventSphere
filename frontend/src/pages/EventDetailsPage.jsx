@@ -1,20 +1,28 @@
 
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import api from "../api/api";
 import "./EventDetailsPage.css";
 
 function EventDetailsPage() {
     const { id } = useParams();
+    const navigate = useNavigate();
+    const { isAuthenticated } = useAuth();
 
     const [event, setEvent] = useState(null);
+    const [quantity, setQuantity] = useState(1);
     const [loading, setLoading] = useState(true);
+    const [adding, setAdding] = useState(false);
     const [error, setError] = useState("");
+    const [success, setSuccess] = useState("");
 
     useEffect(() => {
         const fetchEvent = async () => {
             setLoading(true);
             setError("");
+            setSuccess("");
+            setQuantity(1);
 
             try {
                 const response = await api.get(`/events/${id}/`);
@@ -35,11 +43,43 @@ function EventDetailsPage() {
         fetchEvent();
     }, [id]);
 
+    const handleAddToCart = async () => {
+        if (!isAuthenticated) {
+            navigate("/login");
+            return;
+        }
+
+        setAdding(true);
+        setError("");
+        setSuccess("");
+
+        try {
+            await api.post("/cart/add/", {
+                event: event.id,
+                quantity: quantity,
+            });
+
+            setSuccess("Tickets successfully added to your cart.");
+        } catch (err) {
+            const data = err.response?.data;
+
+            const message =
+                data?.quantity?.[0] ||
+                data?.event?.[0] ||
+                data?.detail ||
+                "Unable to add tickets to cart. Please try again.";
+
+            setError(message);
+        } finally {
+            setAdding(false);
+        }
+    };
+
     if (loading) {
         return <p className="event-details-message">Loading event details...</p>;
     }
 
-    if (error) {
+    if (error && !event) {
         return (
             <main className="event-details-page">
                 <div className="event-details-error">
@@ -113,7 +153,47 @@ function EventDetailsPage() {
                         </div>
                     </div>
 
-                    {event.available_tickets === 0 && (
+                    {error && <div className="event-cart-error">{error}</div>}
+                    {success && <div className="event-cart-success">{success}</div>}
+
+                    {event.available_tickets > 0 ? (
+                        <div className="event-purchase-section">
+                            <label htmlFor="ticket-quantity">Ticket Quantity</label>
+
+                            <input
+                                id="ticket-quantity"
+                                type="number"
+                                min="1"
+                                max={event.available_tickets}
+                                value={quantity}
+                                onChange={(e) => {
+                                    const value = Number(e.target.value);
+                                    if (value >= 1 && value <= event.available_tickets) {
+                                        setQuantity(value);
+                                    }
+                                }}
+                            />
+
+                            <p className="event-purchase-total">
+                                Total: ₹{(Number(event.ticket_price) * quantity).toFixed(2)}
+                            </p>
+
+                            <button
+                                type="button"
+                                className="event-add-cart-button"
+                                onClick={handleAddToCart}
+                                disabled={adding || quantity < 1}
+                            >
+                                {adding ? "Adding..." : "Add to Cart"}
+                            </button>
+
+                            {isAuthenticated && (
+                                <Link to="/cart" className="event-view-cart-link">
+                                    View Cart
+                                </Link>
+                            )}
+                        </div>
+                    ) : (
                         <p className="event-sold-out">Sold out</p>
                     )}
                 </div>

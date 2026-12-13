@@ -1,0 +1,218 @@
+.order-details-page {
+    width: min(950px, 92%);
+    margin: 45px auto 75px;
+    min-height: 70vh;
+    color: var(--text-primary, #f5f1e9);
+}
+
+.order-details-navigation a {
+    color: var(--gold, #b99a65);
+    text-decoration: none;
+}
+
+.order-details-heading {
+    margin: 35px 0;
+}
+
+.order-details-eyebrow,
+.booking-event-label {
+    color: var(--gold, #b99a65);
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.order-details-heading h1 {
+    font-size: clamp(30px, 5vw, 44px);
+    margin: 10px 0;
+}
+
+.order-details-heading p {
+    color: var(--text-secondary, #999);
+}
+
+.details-status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.details-pending {
+    color: #f5d28a;
+    background: #59451e;
+}
+
+.details-confirmed {
+    color: #a8edc5;
+    background: #174c35;
+}
+
+.details-cancelled {
+    color: #ffb5b5;
+    background: #552b2b;
+}
+
+.booking-summary,
+.booking-events,
+.ticket-notice {
+    background: var(--surface-color, #171717);
+    border: 1px solid var(--border-color, #333);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.booking-summary h2,
+.booking-events h2,
+.ticket-notice h2 {
+    margin-top: 0;
+}
+
+.booking-summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color, #333);
+}
+
+.booking-summary-row span {
+    color: var(--text-secondary, #999);
+}
+
+.booking-grand-total {
+    border-bottom: 0;
+    padding-bottom: 0;
+    font-size: 19px;
+}
+
+.booking-grand-total strong {
+    color: var(--gold, #b99a65);
+}
+
+.booking-event-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border-color, #333);
+}
+
+.booking-event-card:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.booking-event-info h3 {
+    margin: 8px 0;
+}
+
+.booking-event-info p {
+    color: var(--text-secondary, #999);
+    margin: 6px 0;
+}
+
+.booking-event-info>strong {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--gold, #b99a65);
+}
+
+.ticket-issued,
+.ticket-pending {
+    border: 1px solid var(--border-color, #444);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.ticket-issued {
+    color: #a8edc5;
+}
+
+.ticket-issued strong {
+    display: block;
+    margin-top: 5px;
+}
+
+.ticket-pending {
+    color: #f5d28a;
+}
+
+.ticket-notice p {
+    color: var(--text-secondary, #999);
+    line-height: 1.7;
+}
+
+.ticket-notice button {
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 20px;
+    background: var(--gold, #b99a65);
+    color: #151515;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ticket-notice-pending {
+    border-color: #66512a;
+}
+
+.order-details-state {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.order-details-error {
+    color: #e58d8d;
+}
+
+@media (max-width: 600px) {
+
+    .booking-summary,
+    .booking-events,
+    .ticket-notice {
+        padding: 18px;
+    }
+
+    .booking-event-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .booking-summary-row {
+        font-size: 13px;
+    }
+}
+
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    .order-details-navigation,
+    .ticket-notice button {
+        display: none !important;
+    }
+
+    .order-details-page,
+    .booking-summary,
+    .booking-events,
+    .ticket-notice {
+        color: black !important;
+        background: white !important;
+        border-color: #ccc !important;
+        box-shadow: none !important;
+    }
+
+    .booking-event-info p,
+    .ticket-notice p {
+        color: #444 !important;
+    }
+}

@@ -1,14 +1,82 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root {
+    font-family: "DM Sans", sans-serif;
+    color: #20243a;
+    background: #f6f5f2;
+
+    --primary: #7664df;
+    --primary-dark: #5c4bc2;
+    --primary-light: #efecff;
+
+    --navy: #17192d;
+    --navy-soft: #252842;
+    --gold: #b99a65;
+
+    --text-main: #20243a;
+    --text-muted: #858596;
+    --surface: #ffffff;
+    --background: #f6f5f2;
+    --border: rgba(35, 37, 60, 0.09);
+
+    --radius: 20px;
+    --shadow: 0 16px 45px rgba(28, 29, 55, 0.07);
+    --glass: rgba(255, 255, 255, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.75);
+}
+
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f5f7fb;
-    color: #222;
+    min-width: 320px;
+    min-height: 100vh;
+    color: var(--text-main);
+    background:
+        radial-gradient(ellipse at 10% 0%, rgba(190, 177, 255, 0.16), transparent 34%),
+        radial-gradient(ellipse at 95% 15%, rgba(221, 199, 160, 0.14), transparent 30%),
+        var(--background);
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
 }
 
 a {
     text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+::selection {
+    background: #ded8ff;
+    color: #30256f;
+}
+
+.glass-surface {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
 }

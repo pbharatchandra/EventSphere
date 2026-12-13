@@ -1,100 +1,206 @@
 .event-details-page {
-    max-width: 1100px;
-    margin: 35px auto;
-    padding: 0 20px;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 45px 25px 80px;
 }
 
 .event-back-link {
     display: inline-block;
-    color: #1d4ed8;
-    margin-bottom: 20px;
+    color: #6755d9;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 22px;
 }
 
 .event-details-card {
     background: white;
-    border-radius: 14px;
+    border: 1px solid #e9eaf1;
+    border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 10px 35px rgba(31, 39, 72, 0.06);
 }
 
 .event-details-image {
+    display: block;
     width: 100%;
-    max-height: 430px;
+    height: 420px;
     object-fit: cover;
+    background: #e9e8f3;
 }
 
 .event-details-content {
-    padding: 30px;
+    padding: 38px;
 }
 
 .event-details-content h1 {
-    color: #172554;
-    font-size: 32px;
+    font-family: "Manrope", sans-serif;
+    color: #171b35;
+    font-size: clamp(30px, 4vw, 42px);
+    letter-spacing: -1.5px;
     margin: 18px 0;
 }
 
 .event-details-description {
-    color: #475569;
-    line-height: 1.8;
-    margin-bottom: 30px;
+    color: #777d91;
+    line-height: 1.9;
+    font-size: 15px;
+    margin-bottom: 35px;
 }
 
 .event-details-category,
 .event-vip-badge {
     display: inline-block;
-    padding: 6px 12px;
-    border-radius: 20px;
+    padding: 7px 12px;
+    border-radius: 30px;
     margin-right: 8px;
-    font-size: 12px;
-    font-weight: bold;
+    font-size: 11px;
+    font-weight: 800;
 }
 
 .event-details-category {
-    background: #dbeafe;
-    color: #1d4ed8;
+    background: #efedff;
+    color: #6755d9;
 }
 
 .event-vip-badge {
-    background: #fef3c7;
-    color: #92400e;
+    background: #fff4df;
+    color: #94631a;
 }
 
 .event-info-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 22px;
-    padding: 25px 0;
-    border-top: 1px solid #e2e8f0;
+    padding: 27px 0;
+    border-top: 1px solid #eceef3;
 }
 
 .event-info-grid strong {
-    color: #172554;
+    color: #343b55;
+    font-size: 13px;
 }
 
 .event-info-grid p {
-    color: #475569;
-    margin-top: 8px;
+    color: #777d91;
+    font-size: 14px;
+    margin-top: 9px;
 }
 
 .event-sold-out {
-    color: #dc2626;
-    font-weight: bold;
+    color: #cf4242;
+    font-weight: 800;
 }
 
 .event-details-message {
     text-align: center;
-    margin: 60px;
+    margin: 70px;
+    color: #777d91;
 }
 
 .event-details-error {
     background: white;
-    padding: 30px;
-    border-radius: 12px;
+    border-radius: 16px;
+    padding: 35px;
     text-align: center;
 }
 
 .event-details-error a {
     display: inline-block;
     margin-top: 15px;
-    color: #1d4ed8;
+    color: #6755d9;
+}
+
+.event-purchase-section {
+    margin-top: 25px;
+    padding: 25px;
+    background: #f7f6ff;
+    border: 1px solid #ebe8ff;
+    border-radius: 14px;
+    max-width: 420px;
+}
+
+.event-purchase-section label {
+    display: block;
+    font-weight: 700;
+    color: #303851;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.event-purchase-section input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dedbed;
+    border-radius: 9px;
+    background: white;
+    font-size: 15px;
+}
+
+.event-purchase-total {
+    color: #17213c;
+    font-size: 20px;
+    font-weight: 800;
+    margin: 20px 0;
+}
+
+.event-add-cart-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: #6755d9;
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    transition: 0.2s;
+}
+
+.event-add-cart-button:hover {
+    background: #5140bd;
+}
+
+.event-add-cart-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.event-view-cart-link {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #6755d9;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.event-cart-error,
+.event-cart-success {
+    padding: 13px;
+    border-radius: 9px;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+.event-cart-error {
+    background: #fff0f0;
+    color: #bd3535;
+}
+
+.event-cart-success {
+    background: #e6f8ef;
+    color: #17834d;
+}
+
+@media (max-width: 600px) {
+    .event-details-page {
+        padding: 30px 15px 55px;
+    }
+
+    .event-details-image {
+        height: 240px;
+    }
+
+    .event-details-content {
+        padding: 23px;
+    }
 }

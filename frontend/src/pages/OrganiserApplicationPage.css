@@ -1,0 +1,180 @@
+.organiser-application-page {
+    width: min(720px, calc(100% - 32px));
+    min-height: 75vh;
+    display: grid;
+    place-items: center;
+    margin: auto;
+    padding: 50px 0;
+}
+
+.application-card,
+.application-form-card {
+    width: 100%;
+    padding: 35px;
+    border: 1px solid #ececf2;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 15px 45px rgba(30, 30, 55, .07);
+}
+
+.application-card {
+    text-align: center;
+}
+
+.application-symbol {
+    display: block;
+    margin-bottom: 15px;
+    color: #b99a65;
+    font-size: 36px;
+}
+
+.application-status {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.application-status.approved {
+    color: #18764b;
+    background: #e5f7ed;
+}
+
+.application-status.pending {
+    color: #9a6b1d;
+    background: #fff4dc;
+}
+
+.application-card h1,
+.application-form-heading h1 {
+    margin: 17px 0 10px;
+    color: #25263d;
+    font-family: "Manrope", sans-serif;
+    font-size: 29px;
+}
+
+.application-card p,
+.application-form-heading p {
+    color: #858599;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.application-button {
+    display: inline-flex;
+    justify-content: center;
+    margin-top: 20px;
+    padding: 13px 19px;
+    border-radius: 10px;
+    color: white;
+    background: #6654ce;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.application-summary {
+    display: grid;
+    gap: 8px;
+    margin: 22px 0;
+    padding: 18px;
+    border-radius: 12px;
+    background: #f7f6fb;
+}
+
+.application-summary strong {
+    color: #33344b;
+    font-size: 13px;
+}
+
+.application-summary span {
+    color: #858599;
+    font-size: 11px;
+}
+
+.application-secondary-link {
+    color: #6654ce;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.application-form-heading {
+    margin-bottom: 25px;
+}
+
+.application-form-heading>span {
+    color: #a38b5c;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.application-form-heading h1 {
+    font-size: 35px;
+}
+
+.application-form-card form {
+    display: grid;
+    gap: 17px;
+}
+
+.application-form-card form label {
+    display: grid;
+    gap: 8px;
+    color: #55566d;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.application-form-card input,
+.application-form-card textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e5e5ed;
+    border-radius: 9px;
+    outline: none;
+    font: inherit;
+    font-weight: 400;
+}
+
+.application-form-card input:focus,
+.application-form-card textarea:focus {
+    border-color: #7664df;
+    box-shadow: 0 0 0 3px rgba(103, 85, 217, .1);
+}
+
+.application-form-card textarea {
+    resize: vertical;
+}
+
+.application-form-card form button {
+    min-height: 46px;
+    border: 0;
+    border-radius: 10px;
+    color: white;
+    background: #6654ce;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.application-form-card form button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.application-rejected {
+    margin-bottom: 18px;
+    padding: 13px;
+    border-radius: 10px;
+    color: #a52e3b;
+    background: #ffebed;
+    font-size: 12px;
+}
+
+@media (max-width: 550px) {
+
+    .application-card,
+    .application-form-card {
+        padding: 24px 18px;
+    }
+}

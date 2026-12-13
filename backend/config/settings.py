@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "cart",
     "orders",
     "organiser",
+    "tickets",
     
     # API packages
     "rest_framework",

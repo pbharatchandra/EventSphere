@@ -1,0 +1,118 @@
+.organiser-order-list {
+    display: grid;
+    gap: 17px;
+}
+
+.organiser-order-card,
+.organiser-orders-empty {
+    padding: 23px;
+    border: 1px solid #ececf2;
+    border-radius: 15px;
+    background: white;
+}
+
+.organiser-orders-empty {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.organiser-orders-empty h2 {
+    color: #292b43;
+    font-family: "Manrope", sans-serif;
+}
+
+.organiser-orders-empty p {
+    color: #89899b;
+    font-size: 12px;
+}
+
+.organiser-order-card-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.organiser-order-card-heading>div:first-child>span {
+    color: #6654ce;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.organiser-order-card-heading h2 {
+    margin: 7px 0;
+    color: #292b43;
+    font-size: 15px;
+}
+
+.organiser-order-card-heading small {
+    color: #9292a4;
+    font-size: 10px;
+}
+
+.organiser-order-total {
+    display: grid;
+    justify-items: end;
+    gap: 5px;
+}
+
+.organiser-order-total span {
+    color: #9292a4;
+    font-size: 10px;
+}
+
+.organiser-order-total strong {
+    color: #292b43;
+    font-family: "Manrope", sans-serif;
+    font-size: 20px;
+}
+
+.organiser-order-total small {
+    color: #8d6a2e;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.organiser-order-items {
+    display: grid;
+    gap: 13px;
+    margin-top: 20px;
+    padding-top: 17px;
+    border-top: 1px solid #eeeef3;
+}
+
+.organiser-order-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.organiser-order-item>div {
+    display: grid;
+    gap: 5px;
+}
+
+.organiser-order-item strong {
+    color: #393a51;
+    font-size: 12px;
+}
+
+.organiser-order-item span,
+.organiser-order-item small {
+    color: #89899b;
+    font-size: 10px;
+}
+
+.organiser-order-item>strong {
+    white-space: nowrap;
+}
+
+@media (max-width: 550px) {
+    .organiser-order-card-heading {
+        flex-direction: column;
+    }
+
+    .organiser-order-total {
+        justify-items: start;
+    }
+}

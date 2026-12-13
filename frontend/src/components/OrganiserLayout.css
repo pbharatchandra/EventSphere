@@ -1,0 +1,176 @@
+.organiser-shell {
+    min-height: calc(100vh - 76px);
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    background: #f5f5f9;
+}
+
+.organiser-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 27px 17px;
+    color: white;
+    background: #191b31;
+}
+
+.organiser-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 7px;
+    color: white;
+    font-family: "Manrope", sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.organiser-brand-icon {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #9b8bed, #5c4bc2);
+}
+
+.organiser-sidebar-label {
+    margin: 45px 7px 14px;
+    color: #898ba7;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.organiser-nav {
+    display: grid;
+    gap: 7px;
+}
+
+.organiser-nav a {
+    padding: 13px 12px;
+    border-radius: 10px;
+    color: #b7b8cc;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.organiser-nav a:hover,
+.organiser-nav a.active {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.organiser-nav a.active {
+    box-shadow: inset 3px 0 #a89af8;
+}
+
+.organiser-sidebar-bottom {
+    display: grid;
+    gap: 8px;
+    margin-top: auto;
+    padding: 18px 8px 5px;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+}
+
+.organiser-sidebar-bottom span {
+    color: #9294ac;
+    font-size: 10px;
+}
+
+.organiser-sidebar-bottom strong {
+    font-size: 13px;
+}
+
+.organiser-sidebar-bottom a {
+    margin-top: 9px;
+    color: #c6baf8;
+    font-size: 11px;
+}
+
+.organiser-main {
+    min-width: 0;
+}
+
+.organiser-topbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 35px;
+    border-bottom: 1px solid #e9e9f0;
+    background: rgba(255, 255, 255, .8);
+}
+
+.organiser-topbar>div {
+    display: grid;
+    gap: 4px;
+}
+
+.organiser-topbar span {
+    color: #9292a4;
+    font-size: 9px;
+    letter-spacing: 1.4px;
+}
+
+.organiser-topbar strong {
+    color: #25263d;
+    font-size: 14px;
+}
+
+.organiser-topbar>a {
+    color: #6654ce;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.organiser-content {
+    width: min(1250px, 100%);
+    margin: auto;
+    padding: 35px;
+}
+
+.organiser-loading {
+    padding: 100px 20px;
+    text-align: center;
+    color: #77778c;
+}
+
+@media (max-width: 760px) {
+    .organiser-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .organiser-sidebar {
+        position: static;
+        height: auto;
+        padding: 16px;
+    }
+
+    .organiser-sidebar-label,
+    .organiser-sidebar-bottom {
+        display: none;
+    }
+
+    .organiser-nav {
+        display: flex;
+        overflow-x: auto;
+        margin-top: 15px;
+    }
+
+    .organiser-nav a {
+        flex-shrink: 0;
+        font-size: 11px;
+    }
+
+    .organiser-content {
+        padding: 22px 15px;
+    }
+
+    .organiser-topbar {
+        padding: 12px 17px;
+    }
+}

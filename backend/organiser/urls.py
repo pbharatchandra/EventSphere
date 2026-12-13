@@ -4,7 +4,9 @@ from .views import (
     OrganiserEventListCreateAPIView,
     OrganiserEventDetailAPIView,
     OrganiserOrderListAPIView,
-    OrganiserDashboardAPIView
+    OrganiserDashboardAPIView,
+    OrganiserApplicationStatusAPIView,
+    
 )
 urlpatterns = [
     # Organiser application
@@ -18,5 +20,10 @@ urlpatterns = [
     "dashboard/",
     OrganiserDashboardAPIView.as_view(),
     name="organiser-dashboard",
+),
+    path(
+    "application-status/",
+    OrganiserApplicationStatusAPIView.as_view(),
+    name="application-status",
 ),
 ]

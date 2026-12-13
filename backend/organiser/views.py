@@ -9,7 +9,7 @@ from .serializers import (
 )
 
 from events.models import Event
-from orders.models import Order
+from orders.models import Order, OrderItem
 from orders.serializers import OrganiserOrderSerializer
 from .permissions import IsOrganiser
 
@@ -21,10 +21,6 @@ from django.utils import timezone
 
 from rest_framework.views import APIView
 from rest_framework.response import Response
-
-from orders.models import Order, OrderItem
-from orders.serializers import OrganiserOrderSerializer
-
 class OrganiserApplicationCreateAPIView(generics.CreateAPIView):
     serializer_class = OrganiserApplicationSerializer
     permission_classes = [IsAuthenticated]
@@ -159,3 +155,13 @@ class OrganiserDashboardAPIView(APIView):
                 many=True,
             ).data,
         })
+class OrganiserApplicationStatusAPIView(generics.RetrieveAPIView):
+    serializer_class = OrganiserApplicationSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_object(self):
+        try:
+            return OrganiserApplication.objects.get(user=self.request.user)
+        except OrganiserApplication.DoesNotExist:
+            from rest_framework.exceptions import NotFound
+            raise NotFound("You have not submitted an organiser application.")

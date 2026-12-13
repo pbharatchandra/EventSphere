@@ -48,7 +48,7 @@ INSTALLED_APPS = [
     "orders",
     "organiser",
     "tickets",
-    
+    "payments",
     # API packages
     "rest_framework",
     "rest_framework_simplejwt",

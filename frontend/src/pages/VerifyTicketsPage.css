@@ -1,4 +1,4 @@
-.verify-tickets-page {
+/* .verify-tickets-page {
     width: min(600px, 92%);
     margin: 65px auto;
     min-height: 65vh;
@@ -95,4 +95,317 @@
     margin-top: 15px;
     padding-top: 10px;
     font-size: 13px;
+} */
+
+
+/* =========================================
+   EVENTSPHERE — VERIFY TICKETS PAGE
+   Premium organiser verification interface
+========================================= */
+
+.verify-tickets-page {
+    width: min(600px, 92%);
+    min-height: 65vh;
+    margin: 65px auto;
+    color: #f0edff;
+}
+
+/* Main verification card */
+
+.verify-ticket-card {
+    position: relative;
+    padding: 34px;
+    overflow: hidden;
+    border: 1px solid rgba(155, 145, 220, 0.17);
+    border-radius: 20px;
+    background:
+        linear-gradient(145deg,
+            rgba(31, 29, 53, 0.98),
+            rgba(19, 18, 35, 0.99));
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24);
+}
+
+/* Decorative top accent */
+
+.verify-ticket-card::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg,
+            #7965df,
+            #d8b66f,
+            #7965df);
+    content: "";
+}
+
+/* Heading */
+
+.verify-eyebrow {
+    display: inline-block;
+    color: #d8b66f;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    font-weight: 850;
+    text-transform: uppercase;
+}
+
+.verify-ticket-card h1 {
+    margin: 13px 0 12px;
+    color: #f4f1ff;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(27px, 5vw, 34px);
+    font-weight: 850;
+    letter-spacing: -1.1px;
+    line-height: 1.2;
+}
+
+.verify-ticket-card>p {
+    margin: 0;
+    color: #aaa5bf;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Verification form */
+
+.verify-ticket-card form {
+    display: grid;
+    gap: 13px;
+    margin-top: 28px;
+}
+
+.verify-ticket-card label {
+    color: #d9d4e9;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+/* Ticket ID / QR input */
+
+.verify-ticket-card input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 49px;
+    padding: 0 15px;
+    border: 1px solid rgba(155, 145, 220, 0.22);
+    border-radius: 11px;
+    outline: none;
+    color: #f4f1ff;
+    background: rgba(255, 255, 255, 0.045);
+    font-family: inherit;
+    font-size: 13px;
+    transition:
+        border-color 180ms ease,
+        background 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.verify-ticket-card input::placeholder {
+    color: #77728e;
+}
+
+.verify-ticket-card input:hover {
+    border-color: rgba(169, 154, 255, 0.42);
+}
+
+.verify-ticket-card input:focus {
+    border-color: #9b89ff;
+    background: rgba(130, 112, 232, 0.075);
+    box-shadow: 0 0 0 3px rgba(130, 112, 232, 0.15);
+}
+
+/* Verify button */
+
+.verify-ticket-card button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 49px;
+    margin-top: 8px;
+    padding: 12px 18px;
+    border: 1px solid rgba(216, 198, 255, 0.18);
+    border-radius: 11px;
+    color: #fff;
+    background: linear-gradient(135deg, #8977ed, #5c49c0);
+    box-shadow: 0 8px 20px rgba(103, 85, 217, 0.22);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 850;
+    cursor: pointer;
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        filter 180ms ease;
+}
+
+.verify-ticket-card button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 12px 26px rgba(103, 85, 217, 0.32);
+}
+
+.verify-ticket-card button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.verify-ticket-card button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Verification result container */
+
+.verification-result {
+    margin-top: 25px;
+    padding: 21px;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    animation: verification-appear 220ms ease-out;
+}
+
+.verification-result h2 {
+    margin: 0 0 12px;
+    font-family: "Manrope", sans-serif;
+    font-size: 19px;
+    font-weight: 850;
+    letter-spacing: -0.4px;
+}
+
+.verification-result p {
+    margin: 8px 0;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* Successful verification */
+
+.verification-success {
+    border-color: rgba(67, 210, 145, 0.25);
+    color: #a4f0c8;
+    background:
+        linear-gradient(145deg,
+            rgba(30, 111, 75, 0.32),
+            rgba(20, 76, 54, 0.25));
+}
+
+.verification-success h2 {
+    color: #8ce8b7;
+}
+
+/* Failed verification */
+
+.verification-failed {
+    border-color: rgba(255, 112, 126, 0.25);
+    color: #ffc0c5;
+    background:
+        linear-gradient(145deg,
+            rgba(112, 43, 53, 0.34),
+            rgba(75, 32, 39, 0.27));
+}
+
+.verification-failed h2 {
+    color: #ff9da7;
+}
+
+/* Verified ticket details */
+
+.verified-ticket-info {
+    margin-top: 17px;
+    padding-top: 14px;
+    border-top: 1px solid currentColor;
+    font-size: 12px;
+    line-height: 1.8;
+    opacity: 0.95;
+}
+
+.verified-ticket-info p {
+    margin: 7px 0;
+}
+
+/* Result entrance animation */
+
+@keyframes verification-appear {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Keyboard accessibility */
+
+.verify-ticket-card input:focus-visible {
+    outline: none;
+}
+
+.verify-ticket-card button:focus-visible {
+    outline: 2px solid #b7aaff;
+    outline-offset: 4px;
+}
+
+/* Tablet */
+
+@media (max-width: 600px) {
+    .verify-tickets-page {
+        width: min(100% - 32px, 600px);
+        margin: 45px auto;
+    }
+
+    .verify-ticket-card {
+        padding: 28px 24px;
+        border-radius: 17px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 400px) {
+    .verify-tickets-page {
+        width: calc(100% - 24px);
+        margin: 30px auto;
+    }
+
+    .verify-ticket-card {
+        padding: 25px 18px;
+        border-radius: 15px;
+    }
+
+    .verify-ticket-card h1 {
+        font-size: 27px;
+    }
+
+    .verify-ticket-card>p {
+        font-size: 12px;
+    }
+
+    .verification-result {
+        padding: 17px;
+    }
+
+    .verification-result h2 {
+        font-size: 17px;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .verify-ticket-card input,
+    .verify-ticket-card button {
+        transition: none;
+    }
+
+    .verification-result {
+        animation: none;
+    }
 }

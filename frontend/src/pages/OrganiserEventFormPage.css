@@ -1,4 +1,4 @@
-.organiser-back-link {
+/* .organiser-back-link {
     color: #6654ce;
     font-size: 12px;
     font-weight: 700;
@@ -122,5 +122,296 @@
 
     .organiser-form-section {
         padding: 19px;
+    }
+} */
+
+
+/* =========================================
+   EVENTSPHERE — ORGANISER EVENT FORM
+========================================= */
+
+/* Back navigation */
+
+.organiser-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #b9adff;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.organiser-back-link:hover {
+    color: #e0d9ff;
+}
+
+/* Main form */
+
+.organiser-event-form {
+    display: grid;
+    gap: 20px;
+}
+
+/* Form sections */
+
+.organiser-form-section {
+    position: relative;
+    display: grid;
+    gap: 18px;
+    padding: 28px;
+    border: 1px solid #30313d;
+    border-radius: 17px;
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 60%),
+        #171923;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+
+.organiser-form-section h2 {
+    margin: 0;
+    color: #f5f1e9;
+    font-family: "Manrope", sans-serif;
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -0.3px;
+}
+
+.organiser-form-section>p {
+    margin: -10px 0 3px;
+    color: #a3a3b0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Labels */
+
+.organiser-form-section>label:not(.organiser-checkbox-field),
+.organiser-form-grid>label {
+    display: grid;
+    gap: 9px;
+    color: #d5d2dc;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.2px;
+}
+
+/* Inputs, textareas and selects */
+
+.organiser-form-section input:not([type="checkbox"]),
+.organiser-form-section textarea,
+.organiser-form-section select {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid #353644;
+    border-radius: 10px;
+    outline: none;
+    color: #f5f1e9;
+    background: #11131c;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.organiser-form-section input:not([type="checkbox"])::placeholder,
+.organiser-form-section textarea::placeholder {
+    color: #737382;
+}
+
+.organiser-form-section input:not([type="checkbox"]):hover,
+.organiser-form-section textarea:hover,
+.organiser-form-section select:hover {
+    border-color: #505064;
+}
+
+.organiser-form-section input:not([type="checkbox"]):focus,
+.organiser-form-section textarea:focus,
+.organiser-form-section select:focus {
+    border-color: #8170e8;
+    background: #141522;
+    box-shadow: 0 0 0 3px rgba(129, 112, 232, 0.13);
+}
+
+.organiser-form-section textarea {
+    min-height: 125px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+/* Select dropdown */
+
+.organiser-form-section select {
+    cursor: pointer;
+}
+
+.organiser-form-section select option {
+    color: #f5f1e9;
+    background: #171923;
+}
+
+/* Two-column fields */
+
+.organiser-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Checkbox fields */
+
+.organiser-checkbox-field {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 15px;
+    border: 1px solid rgba(198, 166, 107, 0.18);
+    border-radius: 10px;
+    color: #e1d9c8;
+    background: rgba(198, 166, 107, 0.055);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.organiser-checkbox-field:hover {
+    border-color: rgba(198, 166, 107, 0.4);
+    background: rgba(198, 166, 107, 0.09);
+}
+
+.organiser-checkbox-field input {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    margin: 0;
+    accent-color: #a58bdc;
+    cursor: pointer;
+}
+
+/* Form actions */
+
+.organiser-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 0;
+}
+
+.organiser-form-actions a {
+    color: #a3a3b0;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.organiser-form-actions a:hover {
+    color: #f5f1e9;
+}
+
+.organiser-form-actions button {
+    min-height: 47px;
+    padding: 0 25px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    color: #fff;
+    background: linear-gradient(135deg, #8170e8, #5c4bc2);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(103, 85, 217, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.organiser-form-actions button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(103, 85, 217, 0.3);
+}
+
+.organiser-form-actions button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+/* Keyboard accessibility */
+
+.organiser-back-link:focus-visible,
+.organiser-form-actions a:focus-visible,
+.organiser-form-actions button:focus-visible {
+    outline: 2px solid #b9adff;
+    outline-offset: 4px;
+}
+
+.organiser-form-section input:focus-visible,
+.organiser-form-section textarea:focus-visible,
+.organiser-form-section select:focus-visible {
+    outline: none;
+}
+
+/* Tablet */
+
+@media (max-width: 760px) {
+    .organiser-form-section {
+        padding: 23px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .organiser-event-form {
+        gap: 15px;
+    }
+
+    .organiser-form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .organiser-form-section {
+        padding: 19px;
+        gap: 16px;
+        border-radius: 14px;
+    }
+
+    .organiser-form-section h2 {
+        font-size: 16px;
+    }
+
+    .organiser-form-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+        gap: 14px;
+    }
+
+    .organiser-form-actions a {
+        text-align: center;
+        padding: 8px;
+    }
+
+    .organiser-form-actions button {
+        width: 100%;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .organiser-back-link,
+    .organiser-form-section input,
+    .organiser-form-section textarea,
+    .organiser-form-section select,
+    .organiser-checkbox-field,
+    .organiser-form-actions button {
+        transition: none;
+    }
+
+    .organiser-form-actions button:hover {
+        transform: none;
     }
 }

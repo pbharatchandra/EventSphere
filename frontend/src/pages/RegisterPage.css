@@ -1,2 +1,284 @@
-@import "./LoginPage.css";
-/* Registration-specific styles can go here. */
+/* @import "./LoginPage.css";
+Registration-specific styles can go here. */
+
+
+/* =========================================
+   EVENTSPHERE — REGISTER PAGE
+   Premium authentication experience
+========================================= */
+
+.auth-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh;
+    padding: 55px 20px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 15% 15%,
+            rgba(105, 81, 210, 0.2),
+            transparent 38%),
+        radial-gradient(ellipse at 85% 85%,
+            rgba(66, 108, 190, 0.13),
+            transparent 38%),
+        #0c0b18;
+}
+
+/* Decorative background lighting */
+
+.auth-container::before,
+.auth-container::after {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    content: "";
+    filter: blur(100px);
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+.auth-container::before {
+    top: 5%;
+    left: -130px;
+    background: #8068ef;
+}
+
+.auth-container::after {
+    right: -130px;
+    bottom: 5%;
+    background: #527edb;
+}
+
+/* Registration card */
+
+.auth-card {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 470px);
+    padding: 40px 38px;
+    border: 1px solid rgba(169, 154, 255, 0.2);
+    border-radius: 23px;
+    background:
+        linear-gradient(145deg,
+            rgba(32, 30, 55, 0.97),
+            rgba(19, 18, 35, 0.98));
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.045);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+/* Heading */
+
+.auth-card h1 {
+    margin: 0 0 10px;
+    color: #f4f1ff;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(29px, 5vw, 36px);
+    font-weight: 850;
+    letter-spacing: -1.3px;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.auth-card>p {
+    margin: 0 0 27px;
+    color: #aaa5bf;
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* Form labels */
+
+.auth-card label {
+    display: block;
+    margin: 16px 0 8px;
+    color: #d8d3ea;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 0.02em;
+}
+
+/* Form inputs */
+
+.auth-card input {
+    display: block;
+    width: 100%;
+    min-height: 47px;
+    padding: 0 14px;
+    border: 1px solid rgba(155, 145, 220, 0.2);
+    border-radius: 10px;
+    outline: none;
+    color: #f2efff;
+    background: rgba(255, 255, 255, 0.045);
+    font-family: inherit;
+    font-size: 13px;
+    transition:
+        border-color 180ms ease,
+        background 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.auth-card input::placeholder {
+    color: #77728e;
+}
+
+.auth-card input:hover {
+    border-color: rgba(169, 154, 255, 0.4);
+}
+
+.auth-card input:focus {
+    border-color: #9c89ff;
+    background: rgba(130, 112, 232, 0.08);
+    box-shadow: 0 0 0 3px rgba(130, 112, 232, 0.15);
+}
+
+/* Registration button */
+
+.auth-card button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 49px;
+    margin-top: 27px;
+    padding: 0 20px;
+    border: 1px solid rgba(185, 171, 255, 0.2);
+    border-radius: 11px;
+    color: #fff;
+    background: linear-gradient(135deg, #8977ed, #5c49c0);
+    box-shadow: 0 8px 22px rgba(103, 85, 217, 0.24);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 850;
+    letter-spacing: 0.025em;
+    cursor: pointer;
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        filter 180ms ease;
+}
+
+.auth-card button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 12px 28px rgba(103, 85, 217, 0.34);
+}
+
+.auth-card button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.auth-card button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+    box-shadow: none;
+}
+
+/* Error message */
+
+.form-error {
+    margin: 0 0 20px;
+    padding: 13px 15px;
+    border: 1px solid rgba(255, 112, 126, 0.2);
+    border-radius: 10px;
+    color: #ffabb3;
+    background: rgba(220, 70, 86, 0.11);
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* Login footer */
+
+.auth-card .auth-footer {
+    margin: 24px 0 0;
+    padding-top: 19px;
+    border-top: 1px solid rgba(155, 145, 220, 0.13);
+    color: #aaa5bf;
+    font-size: 12px;
+    text-align: center;
+}
+
+.auth-footer a {
+    color: #b5a7ff;
+    font-weight: 800;
+    text-decoration: none;
+    transition: color 180ms ease;
+}
+
+.auth-footer a:hover {
+    color: #e0d8ff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Keyboard accessibility */
+
+.auth-card button:focus-visible,
+.auth-footer a:focus-visible {
+    outline: 2px solid #b7aaff;
+    outline-offset: 4px;
+}
+
+.auth-card input:focus-visible {
+    outline: none;
+}
+
+/* Tablet */
+
+@media (max-width: 600px) {
+    .auth-container {
+        padding: 35px 18px;
+    }
+
+    .auth-card {
+        padding: 34px 27px;
+        border-radius: 19px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 400px) {
+    .auth-container {
+        padding: 25px 13px;
+    }
+
+    .auth-card {
+        padding: 29px 20px;
+        border-radius: 16px;
+    }
+
+    .auth-card h1 {
+        font-size: 29px;
+    }
+
+    .auth-card>p {
+        font-size: 12px;
+    }
+
+    .auth-card input {
+        min-height: 45px;
+    }
+
+    .auth-card button {
+        min-height: 47px;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .auth-card input,
+    .auth-card button,
+    .auth-footer a {
+        transition: none;
+    }
+}

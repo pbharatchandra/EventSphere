@@ -5,6 +5,7 @@ from .models import Ticket
 
 
 class TicketSerializer(serializers.ModelSerializer):
+
     event_title = serializers.CharField(
         source="event.title",
         read_only=True,
@@ -24,9 +25,10 @@ class TicketSerializer(serializers.ModelSerializer):
         source="order_item.order_id",
         read_only=True,
     )
+
     attendee_username = serializers.CharField(
-    source="attendee.username",
-    read_only=True,
+        source="attendee.username",
+        read_only=True,
     )
 
     class Meta:
@@ -39,6 +41,7 @@ class TicketSerializer(serializers.ModelSerializer):
             "event_title",
             "event_venue",
             "event_date",
+            "attendee_username",
             "sequence",
             "status",
             "issued_at",

@@ -1,4 +1,4 @@
-.organiser-order-list {
+/* .organiser-order-list {
     display: grid;
     gap: 17px;
 }
@@ -114,5 +114,277 @@
 
     .organiser-order-total {
         justify-items: start;
+    }
+} */
+
+
+/* =========================================
+   EVENTSPHERE — ORGANISER ORDERS PAGE
+   Premium dark dashboard styling
+========================================= */
+
+.organiser-order-list {
+    display: grid;
+    gap: 18px;
+}
+
+/* Order cards and empty state */
+
+.organiser-order-card,
+.organiser-orders-empty {
+    padding: 24px;
+    border: 1px solid rgba(155, 145, 220, 0.15);
+    border-radius: 18px;
+    background:
+        linear-gradient(145deg,
+            rgba(30, 29, 52, 0.98),
+            rgba(20, 20, 37, 0.98));
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.14);
+}
+
+.organiser-order-card {
+    min-width: 0;
+    transition:
+        border-color 180ms ease,
+        transform 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.organiser-order-card:hover {
+    border-color: rgba(151, 130, 255, 0.3);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Empty state */
+
+.organiser-orders-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    padding: 55px 24px;
+    text-align: center;
+}
+
+.organiser-orders-empty h2 {
+    margin: 0 0 10px;
+    color: #f1efff;
+    font-family: "Manrope", sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+}
+
+.organiser-orders-empty p {
+    max-width: 400px;
+    margin: 0;
+    color: #aaa5bf;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Order heading */
+
+.organiser-order-card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.organiser-order-card-heading>div:first-child {
+    min-width: 0;
+}
+
+.organiser-order-card-heading>div:first-child>span {
+    display: inline-block;
+    color: #aa99ff;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.organiser-order-card-heading h2 {
+    margin: 8px 0;
+    color: #f1efff;
+    font-size: 16px;
+    font-weight: 750;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.organiser-order-card-heading small {
+    color: #9994b5;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Order total */
+
+.organiser-order-total {
+    display: grid;
+    justify-items: end;
+    align-content: start;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.organiser-order-total span {
+    color: #aaa5bf;
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.organiser-order-total strong {
+    color: #f2d28c;
+    font-family: "Manrope", sans-serif;
+    font-size: 23px;
+    font-weight: 850;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+}
+
+.organiser-order-total small {
+    color: #d8b66f;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* Ordered items section */
+
+.organiser-order-items {
+    display: grid;
+    gap: 15px;
+    margin-top: 22px;
+    padding-top: 19px;
+    border-top: 1px solid rgba(155, 145, 220, 0.14);
+}
+
+.organiser-order-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 14px;
+    border: 1px solid rgba(155, 145, 220, 0.09);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.025);
+    transition: background 180ms ease;
+}
+
+.organiser-order-item:hover {
+    background: rgba(139, 117, 255, 0.055);
+}
+
+.organiser-order-item>div {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+}
+
+.organiser-order-item strong {
+    color: #e9e6f8;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.organiser-order-item span,
+.organiser-order-item small {
+    color: #a39eb8;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.organiser-order-item>strong {
+    flex-shrink: 0;
+    color: #f0d18c;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Responsive layouts */
+
+@media (max-width: 768px) {
+    .organiser-order-list {
+        gap: 15px;
+    }
+
+    .organiser-order-card,
+    .organiser-orders-empty {
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .organiser-order-card-heading {
+        gap: 14px;
+    }
+}
+
+@media (max-width: 550px) {
+    .organiser-order-card-heading {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .organiser-order-total {
+        justify-items: start;
+    }
+
+    .organiser-order-total strong {
+        font-size: 21px;
+    }
+
+    .organiser-order-items {
+        margin-top: 18px;
+        padding-top: 16px;
+    }
+
+    .organiser-order-item {
+        align-items: flex-start;
+        padding: 11px;
+    }
+
+    .organiser-orders-empty {
+        min-height: 220px;
+        padding: 38px 18px;
+    }
+
+    .organiser-orders-empty h2 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 360px) {
+    .organiser-order-card {
+        padding: 16px;
+    }
+
+    .organiser-order-item {
+        gap: 8px;
+    }
+
+    .organiser-order-item strong {
+        font-size: 11px;
+    }
+
+    .organiser-order-item>strong {
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .organiser-order-card,
+    .organiser-order-item {
+        transition: none;
     }
 }

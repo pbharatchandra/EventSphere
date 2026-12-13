@@ -34,6 +34,24 @@ function formatEventDate(value) {
     });
 }
 
+const heroSlides = [
+    {
+        image: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1600&q=85",
+        title: "Live music",
+        caption: "Feel every moment.",
+    },
+    {
+        image: "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1600&q=85",
+        title: "Unforgettable nights",
+        caption: "Make memories together.",
+    },
+    {
+        image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1600&q=85",
+        title: "Big experiences",
+        caption: "Be part of something special.",
+    },
+];
+
 function EventsPage() {
     const [events, setEvents] = useState([]);
     const [searchInput, setSearchInput] = useState("");
@@ -49,6 +67,28 @@ function EventsPage() {
     const [totalCount, setTotalCount] = useState(0);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+
+    const [activeHeroSlide, setActiveHeroSlide] = useState(0);
+
+    useEffect(() => {
+        const timer = window.setInterval(() => {
+            setActiveHeroSlide((current) => (current + 1) % heroSlides.length);
+        }, 5000);
+
+        return () => window.clearInterval(timer);
+    }, []);
+
+    const showPreviousHeroSlide = () => {
+        setActiveHeroSlide((current) =>
+            (current - 1 + heroSlides.length) % heroSlides.length
+        );
+    };
+
+    const showNextHeroSlide = () => {
+        setActiveHeroSlide((current) =>
+            (current + 1) % heroSlides.length
+        );
+    };
 
     useEffect(() => {
         let cancelled = false;
@@ -154,7 +194,7 @@ function EventsPage() {
                     </div>
                 </div>
 
-                <div className="hero-decoration" aria-hidden="true">
+                {/* <div className="hero-decoration" aria-hidden="true">
                     <div className="hero-orbit orbit-one" />
                     <div className="hero-orbit orbit-two" />
                     <div className="hero-glass-card">
@@ -163,7 +203,61 @@ function EventsPage() {
                         <strong>Make it<br />memorable.</strong>
                         <span className="hero-card-bottom">EVENTSPHERE · EST. 2026</span>
                     </div>
+                </div> */}
+
+                <div className="hero-slideshow" aria-label="Featured event experiences">
+                    {heroSlides.map((slide, index) => (
+                        <div
+                            className={`hero-slide ${index === activeHeroSlide ? "active" : ""}`}
+                            key={slide.image}
+                            aria-hidden={index !== activeHeroSlide}
+                        >
+                            <img
+                                src={slide.image}
+                                alt={slide.title}
+                                loading={index === 0 ? "eager" : "lazy"}
+                            />
+
+                            <div className="hero-slide-overlay">
+                                <span>FEATURED EXPERIENCE</span>
+                                <h2>{slide.title}</h2>
+                                <p>{slide.caption}</p>
+                            </div>
+                        </div>
+                    ))}
+
+                    <button
+                        className="hero-slide-arrow hero-slide-previous"
+                        type="button"
+                        onClick={showPreviousHeroSlide}
+                        aria-label="Previous featured image"
+                    >
+                        ‹
+                    </button>
+
+                    <button
+                        className="hero-slide-arrow hero-slide-next"
+                        type="button"
+                        onClick={showNextHeroSlide}
+                        aria-label="Next featured image"
+                    >
+                        ›
+                    </button>
+
+                    <div className="hero-slide-indicators">
+                        {heroSlides.map((slide, index) => (
+                            <button
+                                key={slide.image}
+                                type="button"
+                                className={index === activeHeroSlide ? "active" : ""}
+                                onClick={() => setActiveHeroSlide(index)}
+                                aria-label={`Show featured image ${index + 1}`}
+                                aria-current={index === activeHeroSlide ? "true" : undefined}
+                            />
+                        ))}
+                    </div>
                 </div>
+
             </section>
 
             <section className="discovery-section" id="discover-events">

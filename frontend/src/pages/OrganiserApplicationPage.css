@@ -1,4 +1,4 @@
-.organiser-application-page {
+/* .organiser-application-page {
     width: min(720px, calc(100% - 32px));
     min-height: 75vh;
     display: grid;
@@ -176,5 +176,376 @@
     .application-card,
     .application-form-card {
         padding: 24px 18px;
+    }
+} */
+
+
+/* =========================================
+   EVENTSPHERE — ORGANISER APPLICATION
+========================================= */
+
+.organiser-application-page {
+    width: min(720px, calc(100% - 32px));
+    min-height: 75vh;
+    display: grid;
+    place-items: center;
+    margin: auto;
+    padding: 65px 0;
+    color: #f5f1e9;
+}
+
+/* Application cards */
+
+.application-card,
+.application-form-card {
+    position: relative;
+    width: 100%;
+    padding: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 20px;
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 55%),
+        #171923;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.25);
+}
+
+.application-card {
+    text-align: center;
+    overflow: hidden;
+}
+
+.application-card::before,
+.application-form-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(198, 166, 107, 0.55),
+            transparent);
+}
+
+/* Application symbol */
+
+.application-symbol {
+    display: block;
+    margin-bottom: 18px;
+    color: #c6a66b;
+    font-size: 40px;
+    filter: drop-shadow(0 5px 15px rgba(198, 166, 107, 0.18));
+}
+
+/* Application status */
+
+.application-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+}
+
+.application-status.approved {
+    color: #a8edc5;
+    background: rgba(40, 150, 95, 0.14);
+    border-color: rgba(168, 237, 197, 0.25);
+}
+
+.application-status.pending {
+    color: #f5d28a;
+    background: rgba(180, 132, 45, 0.14);
+    border-color: rgba(245, 210, 138, 0.25);
+}
+
+/* Card content */
+
+.application-card h1,
+.application-form-heading h1 {
+    margin: 18px 0 12px;
+    color: #f5f1e9;
+    font-family: "Manrope", sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    line-height: 1.25;
+}
+
+.application-card p,
+.application-form-heading p {
+    color: #a3a3b0;
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+/* Primary application button */
+
+.application-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 22px;
+    padding: 14px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 11px;
+    color: white;
+    background: linear-gradient(135deg, #8170e8, #5c4bc2);
+    font-size: 12px;
+    font-weight: 750;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(103, 85, 217, 0.2);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.application-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 13px 27px rgba(103, 85, 217, 0.3);
+}
+
+/* Application summary */
+
+.application-summary {
+    display: grid;
+    gap: 9px;
+    margin: 25px 0;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.035);
+    text-align: left;
+}
+
+.application-summary strong {
+    color: #e9e4da;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.application-summary span {
+    color: #a3a3b0;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Secondary link */
+
+.application-secondary-link {
+    color: #b9adff;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.application-secondary-link:hover {
+    color: #d2caff;
+    text-decoration: underline;
+}
+
+/* Form heading */
+
+.application-form-heading {
+    margin-bottom: 28px;
+}
+
+.application-form-heading>span {
+    color: #c6a66b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.application-form-heading h1 {
+    margin-top: 12px;
+    font-size: 36px;
+    letter-spacing: -1.2px;
+}
+
+.application-form-heading p {
+    max-width: 550px;
+}
+
+/* Application form */
+
+.application-form-card form {
+    display: grid;
+    gap: 19px;
+}
+
+.application-form-card form label {
+    display: grid;
+    gap: 9px;
+    color: #d5d2dc;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.2px;
+}
+
+.application-form-card input,
+.application-form-card textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 13px 14px;
+    border: 1px solid #343542;
+    border-radius: 10px;
+    outline: none;
+    color: #f5f1e9;
+    background: #11131c;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.application-form-card input::placeholder,
+.application-form-card textarea::placeholder {
+    color: #737382;
+}
+
+.application-form-card input:hover,
+.application-form-card textarea:hover {
+    border-color: #505064;
+}
+
+.application-form-card input:focus,
+.application-form-card textarea:focus {
+    border-color: #8170e8;
+    box-shadow: 0 0 0 3px rgba(129, 112, 232, 0.13);
+}
+
+.application-form-card textarea {
+    min-height: 125px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.application-form-card input:focus-visible,
+.application-form-card textarea:focus-visible {
+    outline: none;
+}
+
+/* Submit button */
+
+.application-form-card form button {
+    min-height: 49px;
+    margin-top: 5px;
+    padding: 13px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 11px;
+    color: #fff;
+    background: linear-gradient(135deg, #8170e8, #5c4bc2);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(103, 85, 217, 0.17);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.application-form-card form button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 27px rgba(103, 85, 217, 0.28);
+}
+
+.application-form-card form button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+/* Rejected application notice */
+
+.application-rejected {
+    margin-bottom: 20px;
+    padding: 15px 16px;
+    border: 1px solid rgba(255, 181, 181, 0.2);
+    border-radius: 11px;
+    color: #ffb5b5;
+    background: rgba(190, 65, 65, 0.1);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Focus accessibility */
+
+.application-button:focus-visible,
+.application-secondary-link:focus-visible,
+.application-form-card form button:focus-visible {
+    outline: 2px solid #b9adff;
+    outline-offset: 4px;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+    .organiser-application-page {
+        padding: 50px 0;
+    }
+
+    .application-card,
+    .application-form-card {
+        padding: 30px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 550px) {
+    .organiser-application-page {
+        width: calc(100% - 28px);
+        min-height: 70vh;
+        padding: 35px 0;
+    }
+
+    .application-card,
+    .application-form-card {
+        padding: 25px 19px;
+        border-radius: 16px;
+    }
+
+    .application-symbol {
+        font-size: 35px;
+    }
+
+    .application-card h1,
+    .application-form-heading h1 {
+        font-size: 27px;
+    }
+
+    .application-form-heading {
+        margin-bottom: 23px;
+    }
+
+    .application-form-card form {
+        gap: 16px;
+    }
+
+    .application-form-card input,
+    .application-form-card textarea {
+        font-size: 13px;
+    }
+
+    .application-button {
+        width: 100%;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .application-button,
+    .application-secondary-link,
+    .application-form-card input,
+    .application-form-card textarea,
+    .application-form-card form button {
+        transition: none;
     }
 }

@@ -14,7 +14,7 @@ from events.models import Event
 
 from .models import Order, OrderItem
 from .serializers import CheckoutSerializer, OrderSerializer
-
+from payments.models import Payment
 
 class CheckoutAPIView(APIView):
     permission_classes = [IsAuthenticated]
@@ -101,7 +101,16 @@ class CheckoutAPIView(APIView):
         order = Order.objects.prefetch_related(
             "items__event"
         ).get(pk=order.pk)
-
+        
+        Payment.objects.get_or_create(
+            order=order,
+            defaults={
+                "amount": order.total_amount,
+                "payment_method": order.payment_method,
+                "status": Payment.Status.PENDING,
+                "provider": "DEMO",
+            },
+        )
         return Response(
             OrderSerializer(order).data,
             status=status.HTTP_201_CREATED,

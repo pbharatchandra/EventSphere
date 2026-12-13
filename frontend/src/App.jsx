@@ -2,6 +2,7 @@
 import { Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
 import EventsPage from "./pages/EventsPage";
 import LoginPage from "./pages/LoginPage";
@@ -25,6 +26,7 @@ import MyOrdersPage from "./pages/MyOrdersPage";
 import OrderDetailsPage from "./pages/OrderDetailsPage";
 import MyTicketsPage from "./pages/MyTicketsPage";
 import VerifyTicketsPage from "./pages/VerifyTicketsPage";
+
 function App() {
   return (
     <>
@@ -38,16 +40,14 @@ function App() {
         <Route path="/events/:id" element={<EventDetailsPage />} />
         <Route path="/cart" element={<CartPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
+
         <Route
           path="/order-confirmation/:id"
           element={<OrderConfirmationPage />}
         />
 
-        <Route
-          path="*"
-          element={<h1 className="container">Page not found</h1>}
-        />
-        <Route path="/orders" element={<OrderHistoryPage />} />
+        <Route path="*" element={<h1 className="container">Page not found</h1>} />
+
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/organiser/apply" element={<OrganiserApplicationPage />} />
 
@@ -61,12 +61,15 @@ function App() {
             <Route path="orders" element={<OrganiserOrdersPage />} />
           </Route>
         </Route>
+
+        <Route path="/orders" element={<OrderHistoryPage />} />
         <Route path="/orders" element={<MyOrdersPage />} />
         <Route path="/orders/:id" element={<OrderDetailsPage />} />
         <Route path="/my-tickets" element={<MyTicketsPage />} />
-        <Route path="verify-tickets" element={<VerifyTicketsPage />} />
-
+        <Route path="/verify-tickets" element={<VerifyTicketsPage />} />
       </Routes>
+
+      <Footer />
     </>
   );
 }

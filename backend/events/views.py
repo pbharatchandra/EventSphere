@@ -7,6 +7,8 @@ from .serializers import EventSerializer
 from .filters import EventFilter
 from .permissions import IsVIPMember
 
+from .permissions import IsEventAccessible
+
 
 class EventListAPIView(generics.ListAPIView):
 
@@ -66,3 +68,12 @@ class VIPEventListAPIView(generics.ListAPIView):
     ]
 
     ordering = ["event_date"]
+class EventDetailAPIView(generics.RetrieveAPIView):
+    serializer_class = EventSerializer
+    permission_classes = [AllowAny, IsEventAccessible]
+
+    queryset = (
+        Event.objects
+        .filter(is_active=True)
+        .select_related("organiser")
+    )

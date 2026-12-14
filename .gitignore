@@ -1,14 +1,24 @@
+
 # Python
 __pycache__/
 *.py[cod]
 venv/
-backend/venv/
+.venv/
 
-# Environment variables and secrets
+# Environment variables
 .env
-backend/.env
+.env.*
+!.env.example
 
 # Django
 *.sqlite3
 staticfiles/
 media/
+
+# Node
+node_modules/
+dist/
+
+# IDE
+.vscode/
+.idea/

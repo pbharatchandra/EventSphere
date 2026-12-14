@@ -1,0 +1,20 @@
+name: Keep EventSphere Backend Active
+
+on:
+  schedule:
+    - cron: "30 19 * * *"
+  workflow_dispatch:
+
+jobs:
+  keep-backend-active:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ping EventSphere backend
+        run: |
+          curl --fail --silent --show-error \
+            --max-time 30 \
+            https://eventsphere-backend-0ait.onrender.com/admin/login/ \
+            --output /dev/null
+
+          echo "EventSphere backend responded successfully."
